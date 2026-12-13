@@ -13,6 +13,27 @@
 | **Decisão (revisão 2026)** | Fundir e reescrever em Airflow 3 com Assets e cosmos. |
 <!-- ficha-fase0:fim -->
 
+<!-- estrutura:inicio -->
+## Estrutura
+
+```text
+Performance logistica/
+├── docker-compose.yml   # Airflow 2.4 (webserver, scheduler, worker) e dependências
+├── dags/                # DAGs: Spark, MongoDB, CoinMarketCap, fundos imobiliários e exemplos
+├── doc/img/             # arquitetura, diagrama do Airflow, tarefas e logo
+├── logs/                # logs do Airflow (local, fora do git)
+├── plugins/             # plugins do Airflow (montado pelo compose; crie se precisar)
+└── README.md
+```
+
+## Como rodar
+
+```bash
+docker compose up -d
+# Airflow em http://localhost:8080
+```
+<!-- estrutura:fim -->
+
 ---
 
 O Apache Airflow é uma plataforma de gerenciamento de fluxo de trabalho de código aberto para pipelines de engenharia de dados. Começou no Airbnb em outubro de 2014, como uma solução para gerenciar os fluxos de trabalho cada vez mais complexos da empresa.
@@ -23,7 +44,7 @@ O Apache Airflow é uma plataforma de gerenciamento de fluxo de trabalho de cód
 
 O Airflow permite a execução de diferentes tipos de tarefas através de operadores de diferentes naturezas, como o PythonOperator, para execução de scripts Python, o DockerOperator, para trabalho com contêineres do Docker ou até mesmo o BashOperator, para a execução de comandos bash.
 
-![Diagrama](../Images/Airflow//Diagrama%20Airflow.jpg)
+![Diagrama](doc/img/Diagrama%20Airflow.jpg)
 
 # **Como funciona ?**
 
@@ -31,7 +52,7 @@ O objetivo do AIRFLOW é a orquestração de pipelines de tarefas agendadas por 
 
 # **Qual é a Arquitetura ?**
 
-![Arquitetura](../Images/Airflow//Arquitetura.png)
+![Arquitetura](doc/img/Arquitetura.png)
 
 # **Como instalar ?**
 
@@ -95,7 +116,7 @@ Define como as tarefas serão executadas, seja com kubernetes, Celery ou até me
 
 O processo/sub-processo onde as Tasks são executadas.
 
-![Tasks](../Images/Airflow//Tasks.png)
+![Tasks](doc/img/Tasks.png)
 
 # **Como usar ?**
 
