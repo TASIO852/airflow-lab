@@ -1,0 +1,46 @@
+*data
+*logs
+*plugins
+# >>> Fase 0 - padrão de segurança (README seção 6) >>>
+# Segredos e credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.ppk
+*.key
+*.p12
+*.pfx
+id_rsa*
+*accessKeys*.csv
+*credentials*
+**/security/*.json
+*service-account*.json
+config.yaml
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+.terraform.tfstate.lock.info
+# Python / ambientes
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Node
+node_modules/
+# Mídia e binários pesados (GitHub recusa > 100 MB)
+*.mp4
+*.mov
+*.zip
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+# <<< Fase 0 <<<
+# Fase 0 - específico deste projeto
+logs/
