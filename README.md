@@ -20,7 +20,9 @@
 Performance logistica/
 ├── docker-compose.yml   # Airflow 2.4 (webserver, scheduler, worker) e dependências
 ├── dags/                # DAGs: Spark, MongoDB, CoinMarketCap, fundos imobiliários e exemplos
-├── doc/img/             # arquitetura, diagrama do Airflow, tarefas e logo
+├── doc/
+│   ├── padroes-de-dags.md  # nome, variáveis por ambiente, qualidade antes da carga, dependências e padrões com Spark
+│   └── img/              # arquitetura, diagrama do Airflow, tarefas e logo
 ├── logs/                # logs do Airflow (local, fora do git)
 ├── plugins/             # plugins do Airflow (montado pelo compose; crie se precisar)
 └── README.md
@@ -32,6 +34,8 @@ Performance logistica/
 docker compose up -d
 # Airflow em http://localhost:8080
 ```
+
+Os padrões para DAGs de produção estão em [`doc/padroes-de-dags.md`](doc/padroes-de-dags.md).
 <!-- estrutura:fim -->
 
 ---
